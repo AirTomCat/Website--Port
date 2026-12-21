@@ -1,0 +1,172 @@
+{
+  "owner": {
+    "name": "Kevin Jerome Davy",
+    "handle": "AirTomCat",
+    "domain": "kevinjeromedavy.dev",
+    "githubUrl": "https://github.com/AirTomCat",
+    "certificationsUrl": "https://airtomcat.github.io/certifications",
+    "location": "Pune, India"
+  },
+  "cards": [
+    {
+      "num": "01",
+      "visualType": "certifications",
+      "kicker": "Featured Live Site",
+      "title": "Certifications Hub",
+      "desc": "A sleek GitHub Pages portfolio built in VS Code to organize PDF certificates, structured JSON metadata, and verified course links \u2014 designed with Tokyo Night clarity.",
+      "tags": [
+        "GitHub Pages",
+        "HTML / CSS",
+        "JSON",
+        "Tokyo Night"
+      ],
+      "link": "https://airtomcat.github.io/certifications",
+      "linkLabel": "Visit airtomcat.github.io/certifications"
+    },
+    {
+      "num": "02",
+      "visualType": "digit-recognizer",
+      "kicker": "Machine Learning",
+      "title": "Handwritten Digit Recognizer",
+      "desc": "Exploring Machine Learning from the ground up with Python \u2014 classifying handwritten digits from pixel grids and inspecting model predictions in real time.",
+      "tags": [
+        "Python",
+        "Machine Learning",
+        "Neural Nets",
+        "Computer Vision"
+      ],
+      "link": "https://github.com/AirTomCat",
+      "linkLabel": "Explore ML Repos on GitHub"
+    },
+    {
+      "num": "03",
+      "visualType": "web-labs",
+      "kicker": "Frontend Craft",
+      "title": "freeCodeCamp Web Labs",
+      "desc": "Hands-on responsive HTML and CSS builds \u2014 including custom Survey Forms and a Page of Playing Cards \u2014 styled with crisp typography and dark-mode contrast.",
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "Flexbox & Grid",
+        "Responsive UI"
+      ],
+      "link": "https://github.com/AirTomCat",
+      "linkLabel": "Browse Web Labs on GitHub"
+    },
+    {
+      "num": "04",
+      "visualType": "comfyui",
+      "kicker": "Local AI & Tooling",
+      "title": "ComfyUI & Python Workflows",
+      "desc": "Building and tuning local Python environments and node-based generative AI pipelines \u2014 keeping creative experimentation fast, modular, and completely local.",
+      "tags": [
+        "Python",
+        "ComfyUI",
+        "Local AI",
+        "Automation"
+      ],
+      "link": "https://github.com/AirTomCat",
+      "linkLabel": "Follow @AirTomCat on GitHub"
+    }
+  ],
+  "badges": [
+    {
+      "id": "pythonista",
+      "name": "Pythonista",
+      "subtitle": "Scripting & ML Core",
+      "desc": "Writes clean Python for machine learning models, automation scripts, and local AI environments.",
+      "pills": [
+        "Python 3",
+        "NumPy",
+        "ML Models",
+        "Automation"
+      ],
+      "color": "#22c55e"
+    },
+    {
+      "id": "web-crafter",
+      "name": "Web Crafter",
+      "subtitle": "Modern Frontend",
+      "desc": "Builds responsive, fast-loading static sites with semantic HTML5, modern CSS Grid/Flexbox, and vanilla JS.",
+      "pills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Tailwind CSS"
+      ],
+      "color": "#38bdf8"
+    },
+    {
+      "id": "ml-explorer",
+      "name": "ML Explorer",
+      "subtitle": "Neural Networks",
+      "desc": "Hands-on exploration of supervised learning and image classification, including the Handwritten Digit Recognizer.",
+      "pills": [
+        "Digit Recognition",
+        "Model Training",
+        "Data Prep"
+      ],
+      "color": "#a855f7"
+    },
+    {
+      "id": "tokyo-owl",
+      "name": "Tokyo Night Owl",
+      "subtitle": "Signature Aesthetic",
+      "desc": "Loves crisp dark-mode palettes (#1a1b26, #7aa2f7, #bb9af7, #9ece6a) across GitHub READMEs and web projects. Try the theme toggle in the top bar!",
+      "pills": [
+        "Tokyo Night",
+        "Dark UI",
+        "Color Systems"
+      ],
+      "color": "#7aa2f7"
+    },
+    {
+      "id": "github-shipper",
+      "name": "GitHub Shipper",
+      "subtitle": "Open Source Flow",
+      "desc": "Ships live portfolios and coursework directly through GitHub Pages under @AirTomCat and kevinjeromedavy.dev.",
+      "pills": [
+        "Git",
+        "GitHub Pages",
+        "Custom Domains",
+        "VS Code"
+      ],
+      "color": "#10b981"
+    },
+    {
+      "id": "ui-animator",
+      "name": "UI Animator",
+      "subtitle": "Kinetic Motion",
+      "desc": "Crafts tactile hover physics, scroll-triggered reveals, interactive card decks, and playful SVG micro-interactions.",
+      "pills": [
+        "CSS Keyframes",
+        "Canvas API",
+        "3D Tilt",
+        "60fps UX"
+      ],
+      "color": "#f59e0b"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I deploy this site to kevinjeromedavy.dev on GitHub?",
+      "a": "Push the frontend/ folder contents (index.html, styles.css, app.js, CNAME) to your GitHub repository, enable GitHub Pages in Settings \u2192 Pages, and point your kevinjeromedavy.dev DNS records to GitHub Pages."
+    },
+    {
+      "q": "What technologies does Kevin focus on?",
+      "a": "Kevin is a Computer Science undergraduate focused on Python development, modern web technologies (HTML, CSS, JavaScript), Machine Learning, and local AI workflows."
+    },
+    {
+      "q": "Where can I view Kevin\u2019s certifications and projects?",
+      "a": "You can browse verified coursework and PDF certificates at airtomcat.github.io/certifications, and explore all source repositories at github.com/AirTomCat."
+    },
+    {
+      "q": "Does this portfolio support the Tokyo Night palette too?",
+      "a": "Yes! Click the theme toggle pill in the top navigation bar to switch smoothly between the signature Ente Rewind emerald aesthetic and Tokyo Night."
+    },
+    {
+      "q": "Do I need the backend running for GitHub Pages?",
+      "a": "No. GitHub Pages hosts static sites only, so the frontend works standalone with built-in fallback data. Deploy backend/ to Render, Railway, or Fly.io whenever you want live API-backed content and contact form submissions."
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ente">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin Jerome Davy — Rewind 2026 | kevinjeromedavy.dev</title>
+  <meta name="description" content="Animated developer portfolio of Kevin Jerome Davy (AirTomCat) — Python, Machine Learning, and Modern Web Engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="antialiased selection:bg-emerald-500/30">
+  <!-- Top scroll progress bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Ambient glowing orbs -->
+  <div class="ambient-orb w-80 h-80 -top-24 -left-24" style="background: var(--accent);"></div>
+  <div class="ambient-orb w-96 h-96 top-1/3 -right-32" style="background: var(--accent-bright);"></div>
+
+  <!-- Background subtle particle canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-45"></canvas>
+
+  <!-- Sticky Navigation (Ente Rewind style) -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4">
+    <nav class="glass-nav max-w-5xl mx-auto rounded-full px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow-2xl">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded-full flex items-center justify-center font-display font-bold text-sm transition-transform group-hover:rotate-12" style="background: var(--accent); color: var(--accent-ink);">
+          KD
+        </span>
+        <span class="font-display font-bold tracking-tight text-sm sm:text-base">kevinjeromedavy<span style="color: var(--accent);">.dev</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium" style="color: var(--text-muted);">
+        <a href="#cards" class="hover:text-white transition-colors">Card by Card</a>
+        <a href="#pillars" class="hover:text-white transition-colors">Philosophy</a>
+        <a href="#badges" class="hover:text-white transition-colors">Badge Club</a>
+        <a href="#faq" class="hover:text-white transition-colors">Questions</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 hover:scale-105" style="border-color: var(--border); background: var(--bg-card); color: var(--text);" title="Switch between Ente Green and Tokyo Night themes">
+          <span id="theme-dot" class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+          <span id="theme-label" class="hidden sm:inline">Ente Green</span>
+        </button>
+
+        <a href="https://github.com/AirTomCat" target="_blank" rel="noopener noreferrer" class="px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all hover:scale-105 active:scale-95 flex items-center gap-1.5" style="background: var(--accent); color: var(--accent-ink);">
+          <span>GitHub</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- SECTION 1: KINETIC HERO MANIFESTO (mirrors Ente Rewind 2026 hero) -->
+    <section class="min-h-screen flex flex-col justify-center pt-28 pb-16 px-5 sm:px-8 max-w-5xl mx-auto">
+      <!-- Live pill badge -->
+      <div class="mb-8 flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border" style="background: var(--bg-card); border-color: var(--border-strong); color: var(--accent-bright);">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background: var(--accent);"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2" style="background: var(--accent);"></span>
+          </span>
+          Live on GitHub Pages · @AirTomCat
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border" style="background: var(--bg-elevated); border-color: var(--border); color: var(--text-muted);">
+          Pune, India · CS Undergrad
+        </span>
+      </div>
+
+      <!-- Kinetic Headline -->
+      <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl leading-[1.06] tracking-tight mb-8">
+        <span class="reveal-line"><span class="reveal-word" style="animation-delay: 0.05s;">Kevin Rewind <span style="color: var(--accent);">2026</span></span></span><br />
+        <span class="reveal-line"><span class="reveal-word" style="animation-delay: 0.16s;">looks back at the build.</span></span>
+      </h1>
+
+      <!-- Manifesto statements (exact cadence of Ente Rewind) -->
+      <div class="space-y-2 sm:space-y-3 text-xl sm:text-3xl md:text-4xl font-display font-semibold leading-snug max-w-4xl" style="color: var(--text-muted);">
+        <p class="reveal-line block">
+          <span class="reveal-word" style="animation-delay: 0.30s;">
+            <span class="text-white" style="color: var(--text);">What I shipped</span>
+            <span class="manifesto-chip text-base sm:text-2xl align-middle mx-1">web apps</span>
+            <span class="text-white" style="color: var(--text);">what I trained</span>
+            <span class="manifesto-chip text-base sm:text-2xl align-middle mx-1">neural nets</span>
+          </span>
+        </p>
+        <p class="reveal-line block">
+          <span class="reveal-word" style="animation-delay: 0.44s;">
+            <span class="text-white" style="color: var(--text);">and what got wild in</span>
+            <span class="manifesto-chip text-base sm:text-2xl align-middle mx-1">Python &amp; AI</span>
+          </span>
+        </p>
+        <p class="reveal-line block pt-2">
+          <span class="reveal-word" style="animation-delay: 0.58s;">
+            All crafted in clean code. <span style="color: var(--accent-bright);">Zero bloat.</span>
+          </span>
+        </p>
+      </div>
+
+      <!-- Hero CTAs & floating quick-stat pills -->
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#cards" class="px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all hover:scale-105 active:scale-95 shadow-lg inline-flex items-center gap-2" style="background: var(--accent); color: var(--accent-ink); box-shadow: 0 12px 32px -8px var(--glow);">
+          <span>Start the Rewind</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <button id="hero-contact-btn" type="button" class="px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base border transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-2" style="background: var(--bg-card); border-color: var(--border); color: var(--text);">
+          <span>Connect with Kevin</span>
+        </button>
+      </div>
+
+      <!-- Floating preview tags -->
+      <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
+        <div class="float-pill rounded-2xl p-4 border" style="--rot: -1deg; background: var(--bg-card); border-color: var(--border);">
+          <div class="text-xs font-mono-code uppercase tracking-wider mb-1" style="color: var(--text-muted);">Domain</div>
+          <div class="font-display font-bold text-sm sm:text-base truncate" style="color: var(--accent-bright);">kevinjeromedavy.dev</div>
+        </div>
+        <div class="float-pill rounded-2xl p-4 border" style="--rot: 1deg; animation-delay: 0.7s; background: var(--bg-card); border-color: var(--border);">
+          <div class="text-xs font-mono-code uppercase tracking-wider mb-1" style="color: var(--text-muted);">Core Stack</div>
+          <div class="font-display font-bold text-sm sm:text-base">Python · Web · ML</div>
+        </div>
+        <div class="float-pill rounded-2xl p-4 border" style="--rot: -0.8deg; animation-delay: 1.3s; background: var(--bg-card); border-color: var(--border);">
+          <div class="text-xs font-mono-code uppercase tracking-wider mb-1" style="color: var(--text-muted);">GitHub</div>
+          <div class="font-display font-bold text-sm sm:text-base">@AirTomCat</div>
+        </div>
+        <div class="float-pill rounded-2xl p-4 border" style="--rot: 1.2deg; animation-delay: 1.9s; background: var(--bg-card); border-color: var(--border);">
+          <div class="text-xs font-mono-code uppercase tracking-wider mb-1" style="color: var(--text-muted);">Featured</div>
+          <div class="font-display font-bold text-sm sm:text-base">04 Interactive Cards</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: YOUR WORK, CARD BY CARD (01 OF 04 — mirrors Ente Rewind's 9:09 phone card deck) -->
+    <section id="cards" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="scroll-reveal text-center max-w-2xl mx-auto mb-16">
+        <p class="font-mono-code text-xs uppercase tracking-[0.22em] mb-3" style="color: var(--accent);">Interactive Showcase</p>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl leading-tight">
+          The work,<br /><span style="color: var(--accent);">card by card</span>
+        </h2>
+      </div>
+
+      <div class="scroll-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left: 9:09 Phone Frame -->
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="phone-frame w-full max-w-[340px] sm:max-w-[360px] p-4 select-none" id="phone-swipe-zone">
+            <!-- Status Bar (9:09 exact Ente homage) -->
+            <div class="flex items-center justify-between px-3 pt-1 pb-3 text-[11px] font-semibold text-white/80">
+              <span>9:09</span>
+              <div class="w-20 h-4 rounded-full bg-black border border-white/10"></div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-2 rounded-sm bg-white/80 inline-block"></span>
+                <span>5G</span>
+              </div>
+            </div>
+
+            <!-- 4 Story Progress Bars -->
+            <div class="grid grid-cols-4 gap-1.5 px-2 mb-4" id="story-bars">
+              <div class="h-1 rounded-full bg-white/15 overflow-hidden"><div class="story-bar-fill" data-bar="0"></div></div>
+              <div class="h-1 rounded-full bg-white/15 overflow-hidden"><div class="story-bar-fill" data-bar="1"></div></div>
+              <div class="h-1 rounded-full bg-white/15 overflow-hidden"><div class="story-bar-fill" data-bar="2"></div></div>
+              <div class="h-1 rounded-full bg-white/15 overflow-hidden"><div class="story-bar-fill" data-bar="3"></div></div>
+            </div>
+
+            <!-- Interactive Animated Screen Content -->
+            <div id="phone-screen" class="card-stage rounded-[1.8rem] p-5 min-h-[430px] flex flex-col justify-between relative overflow-hidden border border-white/10" style="background: linear-gradient(160deg, #101820 0%, #090c10 100%);">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Bottom home indicator -->
+            <div class="mt-4 flex justify-center">
+              <div class="w-28 h-1 rounded-full bg-white/25"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Card Details & Controls -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="flex items-center justify-between gap-4">
+            <div class="font-mono-code text-sm sm:text-base font-bold tracking-widest flex items-center gap-2">
+              <span id="card-counter" class="text-2xl sm:text-3xl" style="color: var(--accent);">01</span>
+              <span style="color: var(--text-muted);">OF 04</span>
+            </div>
+
+            <button id="autoplay-btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-2 hover:scale-105" style="background: var(--bg-card); border-color: var(--border); color: var(--text);">
+              <span id="autoplay-dot" class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+              <span id="autoplay-text">Auto-play: On</span>
+            </button>
+          </div>
+
+          <div id="card-copy" class="card-stage space-y-4">
+            <div id="card-kicker" class="inline-block px-3 py-1 rounded-full text-xs font-semibold" style="background: var(--accent-dim); color: var(--accent-bright);"></div>
+            <h3 id="card-title" class="font-display font-bold text-3xl sm:text-5xl leading-tight"></h3>
+            <p id="card-desc" class="text-base sm:text-lg leading-relaxed" style="color: var(--text-muted);"></p>
+            <div id="card-tags" class="flex flex-wrap gap-2 pt-1"></div>
+            <div id="card-link-wrap" class="pt-2"></div>
+          </div>
+
+          <!-- Navigation Controls -->
+          <div class="pt-4 flex flex-wrap items-center justify-between gap-4 border-t" style="border-color: var(--border);">
+            <div class="flex items-center gap-2" id="card-dots">
+              <!-- 4 step buttons -->
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button id="prev-card" type="button" aria-label="Previous card" class="w-11 h-11 rounded-full border flex items-center justify-center transition-all hover:scale-105 active:scale-95" style="background: var(--bg-card); border-color: var(--border); color: var(--text);">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button id="next-card" type="button" aria-label="Next card" class="w-11 h-11 rounded-full flex items-center justify-center transition-all hover:scale-105 active:scale-95" style="background: var(--accent); color: var(--accent-ink);">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs font-mono-code" style="color: var(--text-muted);">Tip: Use ← / → arrow keys or swipe the frame to flip cards.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BUILT IN THE OPEN / WITHOUT BLOAT (1-2-3 Pillars — mirrors "We made it without looking") -->
+    <section id="pillars" class="py-24 px-5 sm:px-8 max-w-5xl mx-auto">
+      <div class="scroll-reveal mb-16">
+        <p class="font-mono-code text-xs uppercase tracking-[0.22em] mb-3" style="color: var(--accent);">Engineering Craft</p>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl leading-[1.05]">
+          We build it<br /><span style="color: var(--accent);">without bloat</span>
+        </h2>
+      </div>
+
+      <div class="divide-y" style="border-color: var(--border);">
+        <article class="pillar-row scroll-reveal py-10 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8 items-center">
+          <div class="sm:col-span-3">
+            <span class="pillar-num">1</span>
+          </div>
+          <div class="sm:col-span-9 space-y-2">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">Clean, self-contained web craft.</h3>
+            <p class="text-base sm:text-lg" style="color: var(--text-muted);">Fast static architecture, responsive layouts, and fluid 60fps animations that deploy straight to GitHub Pages with zero server friction.</p>
+          </div>
+        </article>
+
+        <article class="pillar-row scroll-reveal py-10 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8 items-center">
+          <div class="sm:col-span-3">
+            <span class="pillar-num">2</span>
+          </div>
+          <div class="sm:col-span-9 space-y-2">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">Python &amp; Machine Learning at the core.</h3>
+            <p class="text-base sm:text-lg" style="color: var(--text-muted);">From training handwritten digit classifiers to wiring local ComfyUI generative pipelines, every experiment runs on real code I can inspect.</p>
+          </div>
+        </article>
+
+        <article class="pillar-row scroll-reveal py-10 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8 items-center">
+          <div class="sm:col-span-3">
+            <span class="pillar-num">3</span>
+          </div>
+          <div class="sm:col-span-9 space-y-2">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl">Shipped openly on GitHub.</h3>
+            <p class="text-base sm:text-lg" style="color: var(--text-muted);">Every commit, certificate catalog, and lab lives transparently under <span class="font-mono-code" style="color: var(--accent-bright);">@AirTomCat</span> and powers <span class="font-mono-code" style="color: var(--accent-bright);">kevinjeromedavy.dev</span>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BADGE CLUB (mirrors Ente Rewind's "Badge club — Ducky pins one of 25 badges") -->
+    <section id="badges" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="scroll-reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="max-w-xl">
+          <p class="font-mono-code text-xs uppercase tracking-[0.22em] mb-3" style="color: var(--accent);">Skill Collectibles</p>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl leading-tight mb-3">Badge club</h2>
+          <p class="text-base sm:text-lg" style="color: var(--text-muted);">
+            Six core craft badges pinned to Kevin's 2026 stack. Click any badge to inspect the tools behind it, or spin for a random highlight.
+          </p>
+        </div>
+
+        <button id="spin-badge-btn" type="button" class="self-start md:self-auto px-6 py-3 rounded-full font-semibold text-sm transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-2 shrink-0" style="background: var(--accent); color: var(--accent-ink);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>Spin Random Badge</span>
+        </button>
+      </div>
+
+      <!-- 6 Interactive 3D-Tilt Badges -->
+      <div id="badge-grid" class="scroll-reveal grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Live Badge Inspector Panel -->
+      <div id="badge-inspector" class="scroll-reveal mt-8 rounded-3xl p-6 sm:p-8 border transition-all" style="background: var(--bg-card); border-color: var(--border-strong);">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div id="inspector-icon" class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0" style="background: var(--accent-dim);"></div>
+            <div>
+              <div class="text-xs font-mono-code uppercase tracking-widest mb-1" style="color: var(--accent);">Pinned Badge Details</div>
+              <h3 id="inspector-title" class="font-display font-bold text-2xl sm:text-3xl"></h3>
+              <p id="inspector-desc" class="text-sm sm:text-base mt-1.5 max-w-2xl" style="color: var(--text-muted);"></p>
+            </div>
+          </div>
+          <div id="inspector-pills" class="flex flex-wrap gap-2 sm:justify-end"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: GIANT GREEN 2026 PEEKING MASCOT CTA (mirrors Ente's "Four Ente Duckies peeking over a big green 2026") -->
+    <section class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="scroll-reveal rounded-[2.5rem] p-8 sm:p-14 border text-center relative overflow-hidden" style="background: var(--bg-elevated); border-color: var(--border);">
+        <p class="font-mono-code text-xs uppercase tracking-[0.22em] mb-2" style="color: var(--accent);">Launch Ready</p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl mb-10">Explore the full build</h2>
+
+        <!-- 4 Peeking Mascots with Real-Time Mouse-Tracking Eyes + Giant 2026 -->
+        <div class="relative inline-block mx-auto mt-6 mb-8">
+          <!-- Peeking Mascots Row -->
+          <div class="flex items-end justify-center gap-2 sm:gap-5 -mb-3 sm:-mb-6 relative z-10" id="peeking-ducks">
+            <!-- Mascot 1 -->
+            <svg class="duck-peek w-14 h-14 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="60" r="36" style="fill: var(--duck-body);" />
+              <ellipse cx="50" cy="72" rx="14" ry="8" style="fill: var(--duck-beak);" />
+              <circle cx="37" cy="52" r="7" fill="#fff" />
+              <circle cx="63" cy="52" r="7" fill="#fff" />
+              <circle class="duck-pupil" data-cx="37" data-cy="52" cx="37" cy="52" r="3.4" fill="#090b0f" />
+              <circle class="duck-pupil" data-cx="63" data-cy="52" cx="63" cy="52" r="3.4" fill="#090b0f" />
+              <path d="M44 25 Q50 14 58 24" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" />
+            </svg>
+            <!-- Mascot 2 (with glasses) -->
+            <svg class="duck-peek w-16 h-16 sm:w-28 sm:h-28" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="58" r="38" style="fill: var(--duck-body);" />
+              <ellipse cx="50" cy="72" rx="14" ry="8" style="fill: var(--duck-beak);" />
+              <circle cx="36" cy="50" r="8" fill="#fff" stroke="#0f172a" stroke-width="2.5" />
+              <circle cx="64" cy="50" r="8" fill="#fff" stroke="#0f172a" stroke-width="2.5" />
+              <line x1="44" y1="50" x2="56" y2="50" stroke="#0f172a" stroke-width="2.5" />
+              <circle class="duck-pupil" data-cx="36" data-cy="50" cx="36" cy="50" r="3.4" fill="#090b0f" />
+              <circle class="duck-pupil" data-cx="64" data-cy="50" cx="64" cy="50" r="3.4" fill="#090b0f" />
+            </svg>
+            <!-- Mascot 3 (with beanie) -->
+            <svg class="duck-peek w-16 h-16 sm:w-28 sm:h-28" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="60" r="36" style="fill: var(--duck-body);" />
+              <path d="M18 45 C22 22 78 22 82 45 Z" style="fill: var(--accent);" />
+              <ellipse cx="50" cy="73" rx="14" ry="8" style="fill: var(--duck-beak);" />
+              <circle cx="37" cy="55" r="7" fill="#fff" />
+              <circle cx="63" cy="55" r="7" fill="#fff" />
+              <circle class="duck-pupil" data-cx="37" data-cy="55" cx="37" cy="55" r="3.4" fill="#090b0f" />
+              <circle class="duck-pupil" data-cx="63" data-cy="55" cx="63" cy="55" r="3.4" fill="#090b0f" />
+            </svg>
+            <!-- Mascot 4 -->
+            <svg class="duck-peek w-14 h-14 sm:w-24 sm:h-24" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="60" r="36" style="fill: var(--duck-body);" />
+              <ellipse cx="50" cy="72" rx="14" ry="8" style="fill: var(--duck-beak);" />
+              <circle cx="37" cy="52" r="7" fill="#fff" />
+              <circle cx="63" cy="52" r="7" fill="#fff" />
+              <circle class="duck-pupil" data-cx="37" data-cy="52" cx="37" cy="52" r="3.4" fill="#090b0f" />
+              <circle class="duck-pupil" data-cx="63" data-cy="52" cx="63" cy="52" r="3.4" fill="#090b0f" />
+            </svg>
+          </div>
+
+          <!-- Big Green 2026 -->
+          <div class="giant-2026 relative z-20">2026</div>
+        </div>
+
+        <p class="max-w-lg mx-auto text-sm sm:text-base mb-8" style="color: var(--text-muted);">
+          Built as a single drop-in <span class="font-mono-code" style="color: var(--text);">index.html</span> ready for GitHub Pages on <span class="font-mono-code" style="color: var(--accent-bright);">kevinjeromedavy.dev</span>.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3.5">
+          <a href="https://github.com/AirTomCat" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-2" style="background: var(--accent); color: var(--accent-ink);">
+            <span>Open GitHub (@AirTomCat)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </a>
+          <a href="https://airtomcat.github.io/certifications" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base border transition-all hover:scale-105 active:scale-95" style="background: var(--bg-card); border-color: var(--border); color: var(--text);">
+            View Certifications
+          </a>
+          <button id="copy-domain-btn" type="button" class="px-5 py-3.5 rounded-full font-semibold text-sm border transition-all hover:scale-105 active:scale-95" style="background: transparent; border-color: var(--border-strong); color: var(--accent-bright);">
+            Copy Domain
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: QUESTIONS ACCORDION (exact mirror of Ente Rewind's Questions) -->
+    <section id="faq" class="py-20 px-5 sm:px-8 max-w-3xl mx-auto">
+      <div class="scroll-reveal mb-10">
+        <p class="font-mono-code text-xs uppercase tracking-[0.22em] mb-3" style="color: var(--accent);">FAQ</p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl">Questions</h2>
+      </div>
+
+      <div id="faq-list" class="scroll-reveal divide-y border-t border-b" style="border-color: var(--border);">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 7: CELEBRATORY FOOTER (mirrors "That was your year. See you in 2027." + partying crowd) -->
+    <footer class="pt-20 pb-10 px-5 sm:px-8 max-w-5xl mx-auto text-center">
+      <div class="scroll-reveal space-y-5">
+        <div class="inline-flex items-center gap-2 font-display font-bold text-lg">
+          <span class="w-7 h-7 rounded-full inline-flex items-center justify-center text-xs" style="background: var(--accent); color: var(--accent-ink);">KD</span>
+          <span>kevinjeromedavy.dev</span>
+        </div>
+
+        <h2 class="font-display font-bold text-4xl sm:text-6xl leading-tight">
+          That was the rewind.<br />
+          <span style="color: var(--accent);">See you in 2027.</span>
+        </h2>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="confetti-btn" type="button" class="px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all hover:scale-105 active:scale-95 inline-flex items-center gap-2" style="background: var(--accent); color: var(--accent-ink);">
+            <span>Launch Celebration</span>
+            <span aria-hidden="true">🎉</span>
+          </button>
+          <button id="footer-contact-btn" type="button" class="px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base border transition-all hover:scale-105 active:scale-95" style="background: var(--bg-card); border-color: var(--border); color: var(--text);">
+            Get in Touch
+          </button>
+        </div>
+
+        <!-- Playful Animated Celebratory Crowd SVG (guitar, balloon, green flags) -->
+        <div class="pt-10 flex justify-center overflow-hidden">
+          <svg class="w-full max-w-xl h-auto" viewBox="0 0 560 150" fill="none" aria-label="Celebratory animated characters with guitar, balloon, and green flags">
+            <!-- Floating balloon -->
+            <g class="party-bob-2">
+              <ellipse cx="112" cy="34" rx="18" ry="22" style="fill: var(--accent);" />
+              <path d="M112 56 Q116 74 108 92" stroke="#94a3b8" stroke-width="2" fill="none" />
+            </g>
+            <!-- Waving green flag 1 -->
+            <g class="flag-wave">
+              <line x1="205" y1="95" x2="205" y2="26" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+              <path d="M206 28 L244 38 L206 50 Z" style="fill: var(--accent-bright);" />
+            </g>
+            <!-- Waving green flag 2 -->
+            <g class="flag-wave" style="animation-delay: 0.4s;">
+              <line x1="430" y1="98" x2="430" y2="30" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+              <path d="M431 32 L468 42 L431 54 Z" style="fill: var(--accent);" />
+            </g>
+
+            <!-- Character 1 (holding balloon) -->
+            <g class="party-bob">
+              <circle cx="110" cy="112" r="28" style="fill: var(--duck-body);" />
+              <ellipse cx="110" cy="122" rx="10" ry="6" style="fill: var(--duck-beak);" />
+              <circle cx="100" cy="106" r="4.5" fill="#090b0f" />
+              <circle cx="120" cy="106" r="4.5" fill="#090b0f" />
+            </g>
+            <!-- Character 2 (flag bearer) -->
+            <g class="party-bob-3">
+              <circle cx="205" cy="116" r="30" style="fill: var(--duck-body);" />
+              <ellipse cx="205" cy="127" rx="11" ry="6" style="fill: var(--duck-beak);" />
+              <circle cx="194" cy="110" r="4.5" fill="#090b0f" />
+              <circle cx="216" cy="110" r="4.5" fill="#090b0f" />
+            </g>
+            <!-- Character 3 (playing guitar in center) -->
+            <g class="party-bob-2">
+              <circle cx="305" cy="112" r="32" style="fill: var(--duck-body);" />
+              <ellipse cx="305" cy="122" rx="11" ry="6" style="fill: var(--duck-beak);" />
+              <circle cx="294" cy="105" r="4.5" fill="#090b0f" />
+              <circle cx="316" cy="105" r="4.5" fill="#090b0f" />
+              <!-- Mini acoustic guitar -->
+              <line x1="274" y1="138" x2="342" y2="108" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+              <circle cx="282" cy="134" r="11" style="fill: var(--accent);" stroke="#090b0f" stroke-width="2" />
+            </g>
+            <!-- Character 4 (with party hat) -->
+            <g class="party-bob">
+              <polygon points="396,82 414,52 432,82" style="fill: var(--accent-bright);" />
+              <circle cx="414" cy="114" r="29" style="fill: var(--duck-body);" />
+              <ellipse cx="414" cy="125" rx="10" ry="6" style="fill: var(--duck-beak);" />
+              <circle cx="404" cy="108" r="4.5" fill="#090b0f" />
+              <circle cx="424" cy="108" r="4.5" fill="#090b0f" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Footer bottom links -->
+        <div class="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="border-color: var(--border); color: var(--text-muted);">
+          <div>© 2026 Kevin Jerome Davy · Built for GitHub Pages</div>
+          <div class="flex items-center gap-5">
+            <a href="https://github.com/AirTomCat" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+            <a href="https://airtomcat.github.io/certifications" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Certifications</a>
+            <a href="#top" class="hover:text-white transition-colors">Back to Top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Contact & GitHub Deploy Modal -->
+  <div id="contact-modal" class="modal-backdrop fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" aria-hidden="true">
+    <div class="w-full max-w-md rounded-3xl p-6 sm:p-7 border shadow-2xl relative" style="background: var(--bg-elevated); border-color: var(--border-strong);">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-2xl">Connect with Kevin</h3>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full border flex items-center justify-center hover:scale-105 transition-transform" style="border-color: var(--border); background: var(--bg-card); color: var(--text);">✕</button>
+      </div>
+
+      <p class="text-sm mb-5" style="color: var(--text-muted);">
+        Reach out via GitHub or send a quick note below. Ready to deploy directly to <span class="font-mono-code" style="color: var(--accent-bright);">kevinjeromedavy.dev</span>.
+      </p>
+
+      <form id="contact-form" class="space-y-3.5">
+        <div>
+          <label for="sender-name" class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Your Name</label>
+          <input id="sender-name" type="text" required placeholder="Alex Rivera" class="w-full rounded-xl px-3.5 py-2.5 text-sm border outline-none focus:ring-2" style="background: var(--bg-card); border-color: var(--border); color: var(--text);" />
+        </div>
+        <div>
+          <label for="sender-msg" class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Message</label>
+          <textarea id="sender-msg" rows="3" required placeholder="Hey Kevin, loved your Rewind portfolio..." class="w-full rounded-xl px-3.5 py-2.5 text-sm border outline-none focus:ring-2 resize-none" style="background: var(--bg-card); border-color: var(--border); color: var(--text);"></textarea>
+        </div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <button type="submit" class="flex-1 py-2.5 rounded-full font-semibold text-sm transition-all hover:scale-[1.02]" style="background: var(--accent); color: var(--accent-ink);">
+            Copy Formatted Message
+          </button>
+          <a href="https://github.com/AirTomCat" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full font-semibold text-sm border transition-all hover:scale-[1.02]" style="border-color: var(--border); background: var(--bg-card); color: var(--text);">
+            GitHub
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-2xl border" style="background: var(--bg-card); border-color: var(--accent); color: var(--text);"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

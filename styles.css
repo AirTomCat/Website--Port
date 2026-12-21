@@ -1,0 +1,353 @@
+:root,
+[data-theme="ente"] {
+  --bg: #07090b;
+  --bg-elevated: #101418;
+  --bg-card: #141920;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(34, 197, 94, 0.35);
+  --text: #f4f6f3;
+  --text-muted: #98a3b0;
+  --accent: #18c964;
+  --accent-bright: #34f585;
+  --accent-dim: rgba(24, 201, 100, 0.14);
+  --accent-secondary: #a7f3d0;
+  --accent-ink: #04130a;
+  --glow: rgba(24, 201, 100, 0.26);
+  --duck-body: #fbbf24;
+  --duck-beak: #f97316;
+}
+
+[data-theme="tokyo"] {
+  --bg: #1a1b26;
+  --bg-elevated: #1f2335;
+  --bg-card: #24283b;
+  --border: rgba(122, 162, 247, 0.18);
+  --border-strong: rgba(187, 154, 247, 0.45);
+  --text: #c0caf5;
+  --text-muted: #8a95b8;
+  --accent: #7aa2f7;
+  --accent-bright: #bb9af7;
+  --accent-dim: rgba(122, 162, 247, 0.16);
+  --accent-secondary: #9ece6a;
+  --accent-ink: #11131d;
+  --glow: rgba(122, 162, 247, 0.28);
+  --duck-body: #e0af68;
+  --duck-beak: #f7768e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.45s ease, color 0.45s ease;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  z-index: 100;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* Subtle film grain & ambient glow */
+.ambient-orb {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.35;
+  z-index: 0;
+  transition: background 0.5s ease;
+}
+
+/* Glass nav */
+.glass-nav {
+  background: color-mix(in srgb, var(--bg-elevated) 78%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+}
+
+/* Kinetic hero word reveals */
+.reveal-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.reveal-word {
+  display: inline-block;
+  transform: translateY(115%);
+  opacity: 0;
+  animation: wordRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes wordRise {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Scroll reveal utility */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating pills in hero */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--rot, 0deg)); }
+}
+
+.float-pill {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+/* Inline manifesto highlight chip */
+.manifesto-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.08em 0.42em;
+  border-radius: 9999px;
+  background: var(--accent-dim);
+  color: var(--accent-bright);
+  border: 1px solid var(--border-strong);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+  cursor: default;
+}
+
+.manifesto-chip:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Phone Showcase Frame (Ente Rewind 9:09 frame) */
+.phone-frame {
+  background: #0b0e12;
+  border: 6px solid #1e242d;
+  border-radius: 2.75rem;
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 70px -15px var(--glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.story-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-bright);
+  border-radius: 9999px;
+  transition: width 0.1s linear;
+}
+
+/* Card stage transitions */
+.card-stage {
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-stage.switching {
+  opacity: 0;
+  transform: scale(0.96) translateY(10px);
+}
+
+/* Giant numbered pillars */
+.pillar-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(4.5rem, 11vw, 7.5rem);
+  line-height: 0.85;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--border-strong);
+  transition: color 0.55s ease, -webkit-text-stroke 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pillar-row.is-visible .pillar-num,
+.pillar-row:hover .pillar-num {
+  color: var(--accent);
+  -webkit-text-stroke: 2px var(--accent);
+  transform: translateX(6px);
+}
+
+/* 3D Badge Club Cards */
+.badge-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.badge-card:hover,
+.badge-card.active-badge {
+  border-color: var(--accent);
+  box-shadow: 0 20px 45px -16px var(--glow);
+}
+
+.badge-card .badge-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 60%);
+}
+
+.badge-card:hover .badge-sheen {
+  opacity: 1;
+}
+
+.badge-card.spin-highlight {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 2px var(--accent-bright), 0 18px 40px -10px var(--glow);
+  transform: scale(1.04);
+}
+
+/* Giant 2026 Peeking Banner */
+.giant-2026 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(5.5rem, 22vw, 17rem);
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+  user-select: none;
+  text-shadow: 0 16px 60px var(--glow);
+}
+
+@keyframes peekBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.duck-peek {
+  animation: peekBob 3.6s ease-in-out infinite;
+}
+
+.duck-peek:nth-child(2) { animation-delay: 0.45s; }
+.duck-peek:nth-child(3) { animation-delay: 0.9s; }
+.duck-peek:nth-child(4) { animation-delay: 1.35s; }
+
+/* Accordion smooth height */
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item[data-open="true"] .faq-body {
+  grid-template-rows: 1fr;
+}
+
+.faq-inner {
+  overflow: hidden;
+}
+
+.faq-plus {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item[data-open="true"] .faq-plus {
+  transform: rotate(45deg);
+}
+
+/* Party footer animations */
+@keyframes partyBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes flagWave {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg); }
+}
+
+.party-bob { animation: partyBounce 2.2s ease-in-out infinite; }
+.party-bob-2 { animation: partyBounce 2.6s ease-in-out 0.35s infinite; }
+.party-bob-3 { animation: partyBounce 2.0s ease-in-out 0.7s infinite; }
+.flag-wave { transform-origin: bottom left; animation: flagWave 1.8s ease-in-out infinite; }
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  opacity: 0;
+  z-index: 120;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+#toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Pixel grid animation for Digit Recognizer preview */
+@keyframes pixelPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.px-on {
+  animation: pixelPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+  
